@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TBO Capstone{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a href="{{ url_for('index') }}">TBO Capstone</a></div>
+        <div class="nav-links">
+            <a href="{{ url_for('fsa.index') }}">FSA</a>
+            <a href="{{ url_for('regex.index') }}">Regex</a>
+            <a href="{{ url_for('pda_cfg.index') }}">PDA and CFG</a>
+            <a href="{{ url_for('chomsky.index') }}">Chomsky and CNF</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Capstone Project TBO - Universitas Bale Bandung</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

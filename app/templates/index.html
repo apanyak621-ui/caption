@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Capstone Project: Teori Bahasa dan Otomata</h1>
+    <p>Aplikasi web terintegrasi untuk 4 modul: Finite State Automata, Regular Expression, Pushdown Automata and CFG, serta Hirarki Chomsky and CNF.</p>
+</section>
+
+<section class="module-grid">
+    <a class="module-card" href="{{ url_for('fsa.index') }}">
+        <h2>1. Finite State Automata</h2>
+        <p>Simulator DFA/NFA, konversi NFA ke DFA, Moore and Mealy Machine.</p>
+    </a>
+    <a class="module-card" href="{{ url_for('regex.index') }}">
+        <h2>2. Regular Expression</h2>
+        <p>Konversi RE ke NFA/DFA, pencocokan pola, grammar reguler setara.</p>
+    </a>
+    <a class="module-card" href="{{ url_for('pda_cfg.index') }}">
+        <h2>3. PDA and CFG</h2>
+        <p>Simulator PDA, derivasi leftmost/rightmost, pohon penurunan.</p>
+    </a>
+    <a class="module-card" href="{{ url_for('chomsky.index') }}">
+        <h2>4. Hirarki Chomsky and CNF</h2>
+        <p>Klasifikasi Tipe 0-3, konversi CFG ke CNF (and GNF).</p>
+    </a>
+</section>
+{% endblock %}
