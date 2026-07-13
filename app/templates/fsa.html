@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Modul FSA{% endblock %}
+{% block content %}
+<h1>Modul 1: Finite State Automata</h1>
+<p>Definisikan mesin (Q, Sigma, delta, q0, F), lalu uji sebuah string.</p>
+
+<div class="module-layout">
+    <div class="input-panel">
+        <h2>Input</h2>
+        <form id="fsa-form">
+            <label>Tipe Mesin
+                <select id="fsa-type">
+                    <option value="DFA">DFA</option>
+                    <option value="NFA">NFA</option>
+                </select>
+            </label>
+            <label>Himpunan State (pisahkan koma), contoh: q0,q1,q2
+                <input type="text" id="fsa-states" placeholder="q0,q1,q2">
+            </label>
+            <label>Alfabet Input, contoh: a,b
+                <input type="text" id="fsa-alphabet" placeholder="a,b">
+            </label>
+            <label>State Awal
+                <input type="text" id="fsa-start" placeholder="q0">
+            </label>
+            <label>Himpunan State Akhir (pisahkan koma)
+                <input type="text" id="fsa-final" placeholder="q2">
+            </label>
+            <label>Fungsi Transisi (format: state,simbol=tujuan; per baris)
+                <textarea id="fsa-transitions" rows="5" placeholder="q0,a=q1&#10;q1,b=q2"></textarea>
+            </label>
+            <label>String Input
+                <input type="text" id="fsa-input-string" placeholder="ab">
+            </label>
+            <button type="submit">Simulasikan</button>
+        </form>
+    </div>
+
+    <div class="output-panel">
+        <h2>Output</h2>
+        <div id="fsa-result"></div>
+        <div id="fsa-diagram"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/fsa.js') }}"></script>
+{% endblock %}
