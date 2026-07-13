@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Modul Regular Expression{% endblock %}
+{% block content %}
+<h1>Modul 2: Regular Expression</h1>
+<p>Masukkan Regular Expression, lihat konversi ke NFA/DFA dan grammar reguler setara.</p>
+
+<div class="module-layout">
+    <div class="input-panel">
+        <h2>Input</h2>
+        <form id="regex-form">
+            <label>Regular Expression, contoh: (a|b)*abb
+                <input type="text" id="regex-pattern" placeholder="(a|b)*abb">
+            </label>
+            <label>String Uji
+                <input type="text" id="regex-test-string" placeholder="aabb">
+            </label>
+            <button type="submit">Konversi and Uji</button>
+        </form>
+    </div>
+    <div class="output-panel">
+        <h2>Output</h2>
+        <div id="regex-result"></div>
+        <div id="regex-grammar"></div>
+        <div id="regex-diagram"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/regex.js') }}"></script>
+{% endblock %}
