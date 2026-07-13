@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Modul Hirarki Chomsky{% endblock %}
+{% block content %}
+<h1>Modul 4: Hirarki Chomsky and CNF</h1>
+<p>Klasifikasikan grammar ke Tipe 0-3, dan konversi CFG ke Chomsky Normal Form.</p>
+
+<div class="module-layout">
+    <div class="input-panel">
+        <h2>Input</h2>
+        <form id="chomsky-form">
+            <label>Simbol Awal
+                <input type="text" id="chomsky-start" placeholder="S">
+            </label>
+            <label>Aturan Produksi (format: A-&gt;alpha|beta; satu baris per variabel)
+                <textarea id="chomsky-productions" rows="6" placeholder="S->ASB|a"></textarea>
+            </label>
+            <button type="submit" id="btn-classify">Klasifikasi Tipe</button>
+            <button type="submit" id="btn-to-cnf">Konversi ke CNF</button>
+        </form>
+    </div>
+    <div class="output-panel">
+        <h2>Output</h2>
+        <div id="chomsky-classification"></div>
+        <div id="chomsky-cnf-steps"></div>
+        <div id="chomsky-hierarchy-diagram"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chomsky.js') }}"></script>
+{% endblock %}
