@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Modul PDA and CFG{% endblock %}
+{% block content %}
+<h1>Modul 3: Pushdown Automata and CFG</h1>
+<p>Definisikan CFG (aturan produksi), lalu lihat derivasi dan pohon penurunan.</p>
+
+<div class="module-layout">
+    <div class="input-panel">
+        <h2>Input</h2>
+        <form id="pda-cfg-form">
+            <label>Simbol Awal
+                <input type="text" id="cfg-start" placeholder="S">
+            </label>
+            <label>Aturan Produksi (format: A-&gt;alpha|beta; satu baris per variabel)
+                <textarea id="cfg-productions" rows="6" placeholder="S->aSb|ab"></textarea>
+            </label>
+            <label>String Uji
+                <input type="text" id="cfg-input-string" placeholder="aabb">
+            </label>
+            <label>Tipe Derivasi
+                <select id="cfg-derivation-type">
+                    <option value="leftmost">Leftmost</option>
+                    <option value="rightmost">Rightmost</option>
+                </select>
+            </label>
+            <button type="submit">Derivasikan</button>
+        </form>
+    </div>
+    <div class="output-panel">
+        <h2>Output</h2>
+        <div id="cfg-result"></div>
+        <div id="cfg-derivation-steps"></div>
+        <div id="cfg-parse-tree"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pda_cfg.js') }}"></script>
+{% endblock %}
